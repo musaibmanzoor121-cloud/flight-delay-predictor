@@ -1,0 +1,59 @@
+{
+  "config_name": "default",
+  "chosen_config_source": "C:\\flight-delay-predictor\\artifacts\\chosen_config.json",
+  "random_seed": 42,
+  "lgb_params": {
+    "objective": "binary",
+    "metric": "binary_logloss",
+    "learning_rate": 0.08,
+    "num_leaves": 63,
+    "min_data_in_leaf": 1000,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 50.0,
+    "cat_smooth": 50.0,
+    "min_data_per_group": 200,
+    "max_cat_threshold": 32,
+    "n_jobs": -1,
+    "verbose": -1,
+    "seed": 42,
+    "bagging_seed": 42,
+    "feature_fraction_seed": 42
+  },
+  "split_dates": {
+    "train_start": "2023-01-01",
+    "train_end": "2024-06-30",
+    "val_start": "2024-07-01",
+    "val_end": "2024-09-30",
+    "test_start": "2024-10-01",
+    "test_end": "2024-12-31"
+  },
+  "feature_columns": [
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "days_to_nearest_holiday",
+    "crs_dep_hour",
+    "crs_arr_hour",
+    "crs_elapsed_time",
+    "distance",
+    "airline",
+    "origin",
+    "dest",
+    "airline_late_rate",
+    "origin_late_rate",
+    "dest_late_rate",
+    "route_late_rate",
+    "origin_hour_late_rate",
+    "origin_hour_volume"
+  ],
+  "lightgbm_version": "4.7.0",
+  "trained_at_utc": "2026-12-13T14:46:54.637487+00:00",
+  "row_counts": {
+    "train": 10146806,
+    "test": 1765261,
+    "val": 1796492
+  },
+  "best_iteration": 68
+}

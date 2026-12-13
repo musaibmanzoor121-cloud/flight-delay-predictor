@@ -1,0 +1,11 @@
+{
+  "method": "identity",
+  "x_thresholds": [
+    0.0,
+    1.0
+  ],
+  "y_values": [
+    0.0,
+    1.0
+  ]
+}

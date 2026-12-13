@@ -1,0 +1,28 @@
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# flight delay data & non-committed model files
+data/*
+!data/README.md
+*.parquet
+*.duckdb
+*.pkl
+*.joblib
+*.lgb
+!artifacts/model.lgb
+!artifacts/lookups.json
+!artifacts/calibrator.json
+!artifacts/metrics.json
+!artifacts/train_config.json
+!artifacts/chosen_config.json

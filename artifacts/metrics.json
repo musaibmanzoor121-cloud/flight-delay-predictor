@@ -1,0 +1,133 @@
+{
+  "test": {
+    "baseline_constant": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.16312771879059243,
+      "brier": 0.13875595778408123,
+      "log_loss": 0.4519805191688373,
+      "ece": 0.04731692753456643,
+      "brier_skill_score": 0.0,
+      "top_decile_lift": 1.0000000000000002
+    },
+    "baseline_route_rate": {
+      "roc_auc": 0.552289107781362,
+      "pr_auc": 0.18867159408008266,
+      "brier": 0.1389209508885373,
+      "log_loss": 0.4509685187131019,
+      "ece": 0.0467161752318651,
+      "brier_skill_score": -0.001189088433325436,
+      "top_decile_lift": 1.284131589067376
+    },
+    "baseline_logreg": {
+      "roc_auc": 0.6140132127851621,
+      "pr_auc": 0.22372805510462082,
+      "brier": 0.13628855100433596,
+      "log_loss": 0.44056500662149695,
+      "ece": 0.036515437266723696,
+      "brier_skill_score": 0.017782348370113388,
+      "top_decile_lift": 1.5901348437125602
+    },
+    "lightgbm_raw": {
+      "roc_auc": 0.6185570540793301,
+      "pr_auc": 0.23174540151333162,
+      "brier": 0.13374630739580395,
+      "log_loss": 0.43449327555326084,
+      "ece": 0.01879665918735031,
+      "brier_skill_score": 0.036104038113252135,
+      "top_decile_lift": 1.6993849904327987
+    },
+    "lightgbm_calibrated": {
+      "roc_auc": 0.6185161052202718,
+      "pr_auc": 0.23074553235721001,
+      "brier": 0.1340353525635388,
+      "log_loss": 0.4353023903525121,
+      "ece": 0.022757548644230033,
+      "brier_skill_score": 0.03402091914415806,
+      "top_decile_lift": 1.6988266732378225
+    }
+  },
+  "calibration_decision": {
+    "chosen_method": "identity",
+    "reason": "Rejected: LOMO validation did not improve both mean ECE (0.0340 -> 0.0423) and mean Brier (0.1618 -> 0.1632); using identity calibrator.",
+    "lomo": {
+      "mean_raw_ece": 0.034029202656683404,
+      "mean_cal_ece": 0.04232510066952749,
+      "mean_raw_brier": 0.16178854659789252,
+      "mean_cal_brier": 0.16322733600751058
+    }
+  },
+  "split_late_rates": {
+    "train": 0.21044464632515889,
+    "val": 0.23008953003965507,
+    "test": 0.16312771879059243
+  },
+  "test_by_month": [
+    {
+      "month": "2024-10",
+      "rows": 608514,
+      "late_rate": 0.13203147339255958,
+      "roc_auc": 0.6412852554097109,
+      "ece": 0.023374927374245298
+    },
+    {
+      "month": "2024-11",
+      "rows": 571918,
+      "late_rate": 0.14669760350260003,
+      "roc_auc": 0.6109009421851483,
+      "ece": 0.016951509855760213
+    },
+    {
+      "month": "2024-12",
+      "rows": 584829,
+      "late_rate": 0.21155072679364395,
+      "roc_auc": 0.6063709808652746,
+      "ece": 0.055205827082037966
+    }
+  ],
+  "srs_targets": [
+    {
+      "metric": "ROC-AUC",
+      "target": ">= 0.65 (stretch 0.70)",
+      "actual": 0.6185570540793301,
+      "passed": false
+    },
+    {
+      "metric": "Calibration ECE",
+      "target": "< 0.03",
+      "actual": 0.01879665918735031,
+      "passed": true
+    },
+    {
+      "metric": "Brier Skill Score",
+      "target": "> 0",
+      "actual": 0.036104038113252135,
+      "passed": true
+    },
+    {
+      "metric": "Top-Decile Lift",
+      "target": "> 1.5x",
+      "actual": 1.6993849904327987,
+      "passed": true
+    }
+  ],
+  "val": {
+    "lightgbm_raw": {
+      "roc_auc": 0.6932235278383702,
+      "pr_auc": 0.392433468725398,
+      "brier": 0.16243798292641815,
+      "log_loss": 0.4979767694594813,
+      "ece": 0.013694501779270906,
+      "brier_skill_score": 0.08503303398605855,
+      "top_decile_lift": 2.091768798656841
+    },
+    "lightgbm_calibrated": {
+      "roc_auc": 0.6933200546138043,
+      "pr_auc": 0.39066645477356343,
+      "brier": 0.1621351592139462,
+      "log_loss": 0.4971847653207985,
+      "ece": 1.4647105014517072e-06,
+      "brier_skill_score": 0.08673875384569907,
+      "top_decile_lift": 2.092365858784208
+    }
+  }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Delay Predictor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">US Domestic Schedule Risk</div>
+      <h1>Flight Delay Predictor</h1>
+      <p class="subtitle">
+        Estimate the probability of a 15+ minute arrival delay from pre-departure schedule details.
+      </p>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="card-title">Flight Details</h2>
+
+        <div class="chips" role="group" aria-label="Example flights">
+          <button type="button" class="chip" data-airline="AA" data-origin="JFK" data-dest="LAX" data-time="18:30">
+            JFK → LAX (Evening)
+          </button>
+          <button type="button" class="chip" data-airline="DL" data-origin="ATL" data-dest="ORD" data-time="08:30">
+            ATL → ORD (Morning)
+          </button>
+          <button type="button" class="chip" data-airline="UA" data-origin="DEN" data-dest="SFO" data-time="14:15">
+            DEN → SFO (Afternoon)
+          </button>
+        </div>
+
+        <form id="predict-form" novalidate>
+          <div class="field">
+            <label for="airline">Airline</label>
+            <select id="airline" name="airline" required>
+              <option value="">Loading airlines...</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="origin">Origin Airport</label>
+              <input
+                id="origin"
+                name="origin"
+                type="text"
+                list="origin-list"
+                placeholder="e.g. JFK"
+                maxlength="3"
+                autocomplete="off"
+                required
+              />
+              <datalist id="origin-list"></datalist>
+            </div>
+
+            <div class="field">
+              <label for="dest">Destination Airport</label>
+              <input
+                id="dest"
+                name="dest"
+                type="text"
+                list="dest-list"
+                placeholder="Select origin first"
+                maxlength="3"
+                autocomplete="off"
+                disabled
+                required
+              />
+              <datalist id="dest-list"></datalist>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Flight Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="time">Scheduled Departure</label>
+              <input id="time" name="time" type="time" value="18:00" required />
+            </div>
+          </div>
+
+          <div id="error-box" class="error-box" role="alert" hidden></div>
+
+          <button id="predict" type="submit" class="btn-primary">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Predict Delay Risk</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="result" class="card result-card" aria-live="polite" aria-labelledby="result-heading">
+        <h2 id="result-heading" class="card-title">Prediction</h2>
+
+        <div id="result-empty" class="result-empty">
+          <p>Choose an airline, route, date, and departure time to see the estimated delay risk and key drivers.</p>
+        </div>
+
+        <div id="result-content" class="result-content" hidden>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 115" role="img" aria-labelledby="gauge-label">
+              <title id="gauge-label">Predicted arrival delay probability</title>
+              <path
+                class="gauge-track"
+                d="M 20 100 A 80 80 0 0 1 180 100"
+                fill="none"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+              <path
+                id="gauge-arc"
+                class="gauge-fill"
+                d="M 20 100 A 80 80 0 0 1 180 100"
+                fill="none"
+                stroke-width="16"
+                stroke-linecap="round"
+                stroke-dasharray="251.33"
+                stroke-dashoffset="251.33"
+              />
+              <text id="gauge-pct" class="gauge-pct" x="100" y="88" text-anchor="middle">0%</text>
+              <text class="gauge-sub" x="100" y="106" text-anchor="middle">chance of 15+ min delay</text>
+            </svg>
+          </div>
+
+          <div class="risk-row">
+            <span id="risk-badge" class="risk-badge risk-moderate">
+              <span id="risk-icon" class="risk-icon" aria-hidden="true"></span>
+              <span id="risk-text">Moderate Risk</span>
+            </span>
+          </div>
+
+          <p id="baseline-compare" class="baseline-compare">Typical flight in our data: --% late</p>
+
+          <div class="reasons-section">
+            <h3>Top Contributing Factors</h3>
+            <ul id="reasons-list" class="reasons-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="disclaimer">
+        Estimate from 2023-2024 US schedule patterns. Not live flight data; weather and inbound aircraft delays are not included.
+      </p>
+
+      <details class="model-details">
+        <summary>How good is it?</summary>
+        <p id="model-metrics-plain" class="model-metrics-plain">
+          Loading model performance summary...
+        </p>
+      </details>
+
+      <p class="footer-links">
+        <a href="https://github.com/your-username/flight-delay-predictor" target="_blank" rel="noopener noreferrer">
+          GitHub Repository
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

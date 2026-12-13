@@ -1,0 +1,12 @@
+DATA SOURCE NOTICE
+
+This project uses public US commercial flight on-time performance records
+published by the U.S. Department of Transportation, Bureau of Transportation
+Statistics (BTS) TranStats ("Reporting Carrier On-Time Performance",
+1987-present):
+
+  https://www.transtats.bts.gov/
+
+The raw BTS datasets are public domain U.S. government data. Derived lookup
+tables and trained model artifacts in artifacts/ are provided for educational
+and portfolio demonstration purposes only and are not live flight advisories.

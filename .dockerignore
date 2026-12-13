@@ -1,0 +1,15 @@
+data/
+notebooks/
+tests/
+docs/figures/
+.git
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.parquet
+*.duckdb
+.venv/
+venv/
+*.egg-info/
