@@ -1,5 +1,14 @@
 # Deployment Guide — Flight Delay Predictor
 
+## Current Deployment
+
+- **Live URL**: https://flight-delay-predictor-zsfu8mj4f5xzppzhrrzxyt.streamlit.app/
+- **Platform**: Streamlit Community Cloud
+- **Main file**: `streamlit_app.py`
+- **Python**: `3.11`
+
+---
+
 ## Primary Path: Streamlit Community Cloud (Free)
 
 1. Push this repository to GitHub on branch `main` (including `streamlit_app.py`, `.streamlit/config.toml`, `requirements.txt`, `src/flightdelay/`, and `artifacts/`).

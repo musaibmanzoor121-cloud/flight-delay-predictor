@@ -2,7 +2,11 @@
 
 Predict the well-calibrated probability (ECE 0.019 on held-out data) of a 15+ minute US domestic flight arrival delay using strictly pre-departure schedule information.
 
-- **Live Demo**: `https://<your-app>.streamlit.app` *(placeholder — see [deploy/README.md](deploy/README.md))*
+**Live Demo**: https://flight-delay-predictor-zsfu8mj4f5xzppzhrrzxyt.streamlit.app/
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://flight-delay-predictor-zsfu8mj4f5xzppzhrrzxyt.streamlit.app/)
+
+The app sleeps after a period of inactivity, so the first load may take about 30 seconds to wake up.
 
 ![Flight Delay Predictor UI](docs/screenshots/desktop_1280_light.png)
 
