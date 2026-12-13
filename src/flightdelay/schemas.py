@@ -87,6 +87,10 @@ class TestMetricsSummary(BaseModel):
 
     roc_auc: float = Field(..., description="Test-set ROC-AUC.")
     ece: float = Field(..., description="Test-set Expected Calibration Error.")
+    top_decile_lift: float | None = Field(
+        default=None,
+        description="Test-set top-decile lift over base rate.",
+    )
 
 
 class HealthResponse(BaseModel):

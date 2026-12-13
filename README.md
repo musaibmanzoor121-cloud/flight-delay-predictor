@@ -1,18 +1,8 @@
----
-title: Flight Delay Predictor
-emoji: ✈️
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Flight Delay Predictor
 
-Predict the calibrated probability of a 15+ minute US domestic flight arrival delay using strictly pre-departure schedule information.
+Predict the well-calibrated probability (ECE 0.019 on held-out data) of a 15+ minute US domestic flight arrival delay using strictly pre-departure schedule information.
 
-- **Live Demo**: `https://huggingface.co/spaces/<your-hf-username>/flight-delay-predictor` *(placeholder — see [deploy/README.md](deploy/README.md))*
+- **Live Demo**: `https://<your-app>.streamlit.app` *(placeholder — see [deploy/README.md](deploy/README.md))*
 
 ![Flight Delay Predictor UI](docs/screenshots/desktop_1280_light.png)
 
@@ -20,14 +10,14 @@ Predict the calibrated probability of a 15+ minute US domestic flight arrival de
 
 ## Problem
 
-Travelers booking or planning a US domestic flight only know pre-departure schedule details (airline, origin, destination, date, scheduled departure time)—never post-departure operational signals like taxi-out time or departure delay. The goal is to estimate $\mathbb{P}(\text{ArrDelay} \ge 15\text{ min})$ **without any target leakage**, present calibrated probabilities, and explain the main risk drivers in plain language.
+Travelers booking or planning a US domestic flight only know pre-departure schedule details (airline, origin, destination, date, scheduled departure time)—never post-departure operational signals like taxi-out time or departure delay. The goal is to estimate `P(ArrDelay >= 15 min)` **without any target leakage**, present well-calibrated probabilities, and explain the main risk drivers in plain language.
 
 ---
 
 ## Data
 
 - **Source**: U.S. Department of Transportation, Bureau of Transportation Statistics (BTS) *Reporting Carrier On-Time Performance* (`1987_present`).
-- **Period & Scale**: `2023-01-01` to `2024-12-31` (~13.7M scheduled flights across two full calendar years).
+- **Period & Scale**: `2023-01-01` to `2024-12-31` (~13.7M completed (non-cancelled, non-diverted) flights across two full calendar years).
 - **Filtering & Target**:
   - Dropped cancelled (`Cancelled == 1`), diverted (`Diverted == 1`), and null-`ArrDelay` records.
   - Binary target: `is_late = (ArrDelay >= 15)` (`Int8`).

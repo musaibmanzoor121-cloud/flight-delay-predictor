@@ -1,43 +1,31 @@
-# Deployment Guide — GitHub & Hugging Face Spaces (Docker SDK)
+# Deployment Guide — Flight Delay Predictor
 
-## (a) Push to GitHub
+## Primary Path: Streamlit Community Cloud (Free)
 
-1. Initialize Git (if not already initialized) and create an initial commit:
-   ```powershell
-   git init
-   git branch -M main
-   git add .
-   git commit -m "Initial commit: Flight Delay Predictor"
-   ```
-2. Create an empty GitHub repository, add it as `origin`, and push:
-   ```powershell
-   git remote add origin https://github.com/<your-username>/flight-delay-predictor.git
-   git push -u origin main
-   ```
+1. Push this repository to GitHub on branch `main` (including `streamlit_app.py`, `.streamlit/config.toml`, `requirements.txt`, `src/flightdelay/`, and `artifacts/`).
+2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **New app** and configure:
+   - **Repository**: `<your-username>/flight-delay-predictor`
+   - **Branch**: `main`
+   - **Main file path**: `streamlit_app.py`
+4. Open **Advanced settings** and select **Python 3.11**.
+5. Click **Deploy**.
 
-## (b) Create & Push to a Hugging Face Space (Docker SDK)
+> **Note**: Streamlit Community Cloud apps go to sleep after a period of inactivity; visitors simply click the wake button on the page to start the app again.
 
-1. Go to **huggingface.co/new-space**.
-2. Choose a Space name (e.g., `flight-delay-predictor`), select **Docker** as the Space SDK, and pick **Blank** as the template.
-3. Add the Space as a Git remote:
-   ```powershell
-   git remote add space https://huggingface.co/spaces/<your-hf-username>/flight-delay-predictor
-   ```
-4. Push `main` to the Space using your Hugging Face username and a **Write** access token as the password:
-   ```powershell
-   git push space main
-   ```
+---
 
-## (c) Verify Build Logs & Live URL
+## Self-Hosting (Docker / FastAPI + Vanilla Web UI)
 
-1. Open the **Logs** tab on your Hugging Face Space to confirm `Dockerfile` builds cleanly and Uvicorn starts on port `7860`.
-2. Once the Space status turns **Running**, verify the endpoints:
-   - `https://<your-hf-username>-flight-delay-predictor.hf.space/health` → `{"status": "ok", ...}`
-   - `https://<your-hf-username>-flight-delay-predictor.hf.space/meta` → Airlines, airports, base rate
-   - `https://<your-hf-username>-flight-delay-predictor.hf.space/` → Interactive web UI
+The repository also includes a production `Dockerfile` serving the FastAPI backend (`api/main.py`) and static `web/` frontend on port `7860`:
 
-## (d) Common Failures & Fixes
+```powershell
+docker build -t flight-delay-predictor .
+docker run -p 7860:7860 flight-delay-predictor
+```
 
-- **`libgomp.so.1: cannot open shared object file`**: LightGBM requires OpenMP. The `Dockerfile` installs `libgomp1` via `apt-get`; do not remove it.
-- **Space stuck on "Building" or unreachable**: Hugging Face Spaces Docker SDK routes traffic to `app_port: 7860` (declared in `README.md` front matter and `EXPOSE 7860` / `--port 7860` in `Dockerfile`). Keep all three aligned.
-- **Large `model.lgb` (> 10 MB) rejected by Hugging Face**: Current `artifacts/model.lgb` is ~0.6 MB (no Git LFS required). If a future model exceeds 10 MB, track `artifacts/model.lgb filter=lfs` in `.gitattributes` with `git lfs track "artifacts/model.lgb"`.
+### Hugging Face Spaces (Note)
+Hugging Face Docker Spaces now require a paid plan for new free accounts. If you have a paid Space or self-hosted container runtime:
+- Set `sdk: docker` and `app_port: 7860` if deploying to a Space.
+- `Dockerfile` installs `libgomp1` (required by LightGBM), runs as non-root `uid 1000`, and exposes `7860`.
+- Current `artifacts/model.lgb` is ~0.6 MB (no Git LFS required); if a future model exceeds 10 MB, track `artifacts/model.lgb filter=lfs` in `.gitattributes`.
